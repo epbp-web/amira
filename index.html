@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMIRA - Degustatori Vino</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Georgia,serif;background:#fdf8ee;color:#2b1414}
+header{background:#5a0a1a;color:#f5e6b8;padding:14px;text-align:center}
+header .small{letter-spacing:3px;font-size:11px;opacity:.9}
+header h1{margin:6px 0 0;font-size:22px;letter-spacing:2px}
+.logo{width:96px;height:96px;margin:10px auto 6px;border-radius:50%;background:radial-gradient(circle,#f7e7b8,#d4af6a 55%,#8a6a1f);display:flex;align-items:center;justify-content:center;border:3px solid #f5e6b8;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.logo span{font-size:22px;font-weight:900;letter-spacing:2px;color:#5a0a1a}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#fff;border-bottom:2px solid #d4af6a;position:sticky;top:0;z-index:10}
+nav button{white-space:nowrap;border:1px solid #d4af6a;background:#fdf8ee;padding:9px 12px;border-radius:999px;cursor:pointer;font-weight:700}
+nav button.on{background:#5a0a1a;color:#f5e6b8}
+main{max-width:980px;margin:auto;padding:14px}
+.card{background:#fff;border:1px solid #e8d5a8;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+h2{color:#5a0a1a;margin:0 0 8px;font-size:19px} h3{color:#5a0a1a;margin:14px 0 6px;font-size:15px}
+label{font-size:12px;font-weight:700;color:#6a4a1a;display:block;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d9c58a;border-radius:10px;background:#fffdf6;font-size:15px}
+textarea{min-height:56px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opts button{border:1px solid #d4af6a;background:#fdf8ee;padding:8px 11px;border-radius:999px;cursor:pointer;font-size:13px}
+.opts button.sel{background:#5a0a1a;color:#fff;border-color:#5a0a1a}
+.pal{display:flex;gap:6px;flex-wrap:wrap}
+.pal button{flex:1;min-width:78px;height:42px;border-radius:10px;border:2px solid transparent;color:#fff;font-weight:700;cursor:pointer;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.pal button.sel{border-color:#5a0a1a;outline:3px solid #f5e6b8}
+.grad{height:18px;border-radius:999px;background:linear-gradient(90deg,#e8f0a8,#f7e7b8,#e8c96a,#d4a017,#8a2a1a);margin-top:8px;border:1px solid #d4af6a}
+.note{font-size:12px;color:#7a5a2a}
+.wheelwrap{display:flex;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:13px} td,th{border:1px solid #eee;padding:7px;text-align:left}
+.sliderRow{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;margin:8px 0}
+input[type=range]{width:100%}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;border-bottom:2px solid #5a0a1a;padding:8px;background:#fffdf6;border-radius:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bar i{display:block;width:100%;border-radius:8px 8px 0 0}
+.btn{background:#5a0a1a;color:#f5e6b8;border:none;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;font-size:15px}
+.btn2{background:#f5e6b8;color:#5a0a1a;border:1px solid #d4af6a;padding:10px;border-radius:999px;font-weight:800;cursor:pointer;width:100%}
+.center{text-align:center}
+.badge{display:inline-block;background:#f5e6b8;border:1px solid #d4af6a;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+</style></head>
+<body>
+<header><div class="small">CANTINA • SCHEDE AMIRA</div><div class="logo"><span>AMIRA</span></div><h1>DEGUSTATORI VINO</h1><div class="small">Copia completa - si apre da telefono</div></header>
+<nav id="nav">
+<button data-t="home" class="on">Home</button><button data-t="visivo">Visivo</button><button data-t="olfattivo">Olfattivo</button><button data-t="gusto">Gusto Olfattivo</button><button data-t="punteggi">Punteggi</button><button data-t="abbinamento">Abbinamento</button><button data-t="archivio">Archivio</button>
+</nav>
+<main>
+<section id="home">
+<div class="card center"><h2>Benvenuto in AMIRA</h2><p>Una sola versione, quella che salva. Compila Visivo, Olfattivo e Gusto Olfattivo, poi Punteggi e Abbinamento.</p><p><span class="badge">Visivo 10% • Olfattivo 30% • Gusto 40% • Giudizio Finale 20%</span></p><p class="note">Info vino solo su Visivo. Salva solo su Gusto Olfattivo. Archivio: ricerca per Cantina, Vino, Annata.</p></div>
+<div class="card"><h2>Come si usa da telefono</h2><p>Apri questo file in Chrome, non da WhatsApp. Salva in Archivio e ritrovi tutto. Per GitHub usa questo stesso file come <b>lavoro.html</b>.</p></div>
+</section>
+
+<section id="visivo" style="display:none">
+<div class="card"><h2>Visivo - Info vino</h2><div class="grid">
+<div><label>Cantina</label><input id="cantina" placeholder="Cantina"></div>
+<div><label>Nome vino</label><input id="vino" placeholder="Nome vino"></div>
+<div><label>Annata</label><input id="annata" placeholder="2024"></div>
+<div><label>Denominazione</label><input id="denom" placeholder="DOCG / DOC / IGT"></div>
+<div><label>Vitigno</label><input id="vitigno" placeholder="Vitigno"></div>
+<div><label>Tipo</label><select id="tipo"><option>Bianco</option><option>Rosato</option><option>Rosso</option><option>Spumante</option></select></div>
+</div></div>
+<div class="card"><h2>Visivo</h2>
+<h3>Limpidezza</h3><div class="opts" data-k="limpidezza"><button>Torbido</button><button>Poco limpido</button><button>Limpido</button><button>Lucente</button></div>
+<h3>Viscosità</h3><div class="opts" data-k="viscosita"><button>Fluido</button><button>Abbastanza consistente</button><button>Consistente</button><button>Colloso</button></div>
+<h3>Effervescenza</h3><div class="opts" data-k="effervescenza"><button>Corona Scarsa</button><button>Abb. persistente</button><button>Durevole</button></div>
+<h3>Forma bollicine</h3><div class="opts" data-k="forma"><button>Grandi</button><button>Medie</button><button>Fini</button></div>
+<h3>Numero bollicine</h3><div class="opts" data-k="numero"><button>Poche</button><button>Numerose</button><button>Molte</button></div>
+<label>Note personali Visivo</label><textarea id="noteVisivo" placeholder="Note personali..."></textarea>
+</div>
+<div class="card"><h2>Colore - Bianchi</h2><div class="pal" data-k="colore"><button style="background:#e9eda0;color:#333">G. Verdolino</button><button style="background:#eedd7a;color:#333">G. Paglierino</button><button style="background:#e0b93a">G. Oro</button><button style="background:#b57a1a">Ambra</button></div><div class="grad"></div></div>
+<div class="card"><h2>Colore - Rosati</h2><div class="pal" data-k="colore"><button style="background:#f7c8c8;color:#333">Rosa tenue</button><button style="background:#e88aa0">Rosa vignola</button><button style="background:#d42a5a">Rosa intenso</button></div></div>
+<div class="card"><h2>Colore - Rossi</h2><div class="pal" data-k="colore"><button style="background:#9D0B53">R. Violaceo</button><button style="background:#9A1435">R. Rubino</button><button style="background:#992629">R. Ambrato</button><button style="background:#993628">R. Mattonato</button></div></div>
+</section>
+
+<section id="olfattivo" style="display:none">
+<div class="card"><h2>Olfattivo - Ruota</h2><div class="wheelwrap"><svg width="280" height="280" viewBox="0 0 280 280"><circle cx="140" cy="140" r="128" fill="none" stroke="#d4af6a" stroke-width="3"/><g font-size="11" font-weight="700" text-anchor="middle"><text x="140" y="22" fill="#5a0a1a">Floreale</text><text x="235" y="60" fill="#5a0a1a">Fruttato</text><text x="265" y="145" fill="#5a0a1a">Vegetale / Erbaceo</text><text x="230" y="230" fill="#5a0a1a">Speziate</text><text x="140" y="268" fill="#5a0a1a">Balsamico / Resinose</text><text x="50" y="230" fill="#5a0a1a">Minerale</text><text x="18" y="145" fill="#5a0a1a">Tostato / Legno</text><text x="55" y="60" fill="#5a0a1a">Fermentativa</text><text x="140" y="92" fill="#fff">Evolutiva / Animale</text></g><circle cx="140" cy="140" r="52" fill="#5a0a1a" stroke="#d4af6a" stroke-width="3"/><text x="140" y="145" text-anchor="middle" fill="#f5e6b8" font-size="14" font-weight="800">AMIRA</text></svg></div><p class="center note">9 famiglie: Floreale, Fruttato, Vegetale / Erbaceo, Speziate, Balsamico / Resinose, Minerale, Tostato / Legno, Fermentativa, Evolutiva / Animale</p></div>
+<div class="card"><h2>Olfattivo</h2>
+<h3>Complessità</h3><div class="opts" data-k="complessita"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+<h3>Impatto olfattivo</h3><div class="opts" data-k="impatto"><button>Leggero</button><button>Abb. intenso</button><button>Intenso</button><button>Forte</button></div>
+<h3>Componenti olfattivi</h3><div class="opts" data-k="componenti"><button>Pochi</button><button>Abbastanza</button><button>Molteplici</button></div>
+<h3>Eleganza olfattiva</h3><div class="opts" data-k="eleganzaO"><button>Carente</button><button>Abb. fine</button><button>Elegante</button><button>Eccellente</button></div>
+<h3>Riconoscimenti 1</h3><div class="opts" data-k="ric1"><button>Aromatico</button><button>Floreale</button><button>Fruttato</button><button>Netto</button><button>Tostato</button></div><label>Note Riconoscimenti 1</label><textarea id="noteRic1"></textarea>
+<h3>Riconoscimenti 2</h3><div class="opts" data-k="ric2"><button>Etereo</button><button>Fragrante</button><button>Minerale</button><button>Speziato</button><button>Animale</button></div><label>Note Riconoscimenti 2</label><textarea id="noteRic2"></textarea>
+</div></section>
+
+<section id="gusto" style="display:none">
+<div class="card"><h2>Gusto Olfattivo - 12 box + Armonia</h2>
+<div id="gustoBox"></div>
+<div class="card" style="background:#fdf8ee"><h3 style="text-align:center">13° - Armonia generale</h3><div class="opts" data-k="armonia"><button>Poca Armonia</button><button>Abb. Armonia</button><button>Armonia</button></div></div>
+<label>Note Gusto</label><textarea id="noteGusto"></textarea>
+<button class="btn" onclick="salva()">SALVA SCHEDA - Aggiorna stessa scheda se Cantina + Vino + Annata + Denominazione uguali</button>
+<p class="center note" id="msgSalva"></p>
+</div></section>
+
+<section id="punteggi" style="display:none">
+<div class="card"><h2>Punteggi - Scala 1-100, passo 0.5</h2>
+<p>Visivo 10% • Olfattivo 30% • Gusto Olfattivo 40% • Giudizio Finale 20%</p>
+<div class="grid"><div><label>Visivo</label><input type="number" id="pVis" min="1" max="100" step="0.5" value="80"></div><div><label>Olfattivo</label><input type="number" id="pOlf" min="1" max="100" step="0.5" value="85"></div><div><label>Gusto Olfattivo</label><input type="number" id="pGus" min="1" max="100" step="0.5" value="84"></div><div><label>Giudizio Finale</label><input type="number" id="pGiu" min="1" max="100" step="0.5" value="86"></div></div>
+<button class="btn2" onclick="calcola()">Calcola punteggio finale</button><h3 id="risPunteggio" style="text-align:center"></h3>
+<h3>Giudizio Finale</h3><div class="opts" data-k="giudizio"><button>1 Discreto - Accettabile</button><button>2 Valido - Buono</button><button>3 Definito - Distinto</button><button>4 Esemplare - Ottimo</button><button>5 Pregevole - Eccellente</button></div>
+</div></section>
+
+<section id="abbinamento" style="display:none">
+<div class="card"><h2>Abbinamento</h2>
+<div class="grid"><div><label style="color:#1a4a9a">Piatto</label><input id="piatto" value="Tagliatelle all'uovo con porcini"></div><div><label style="color:#9a1435">Vino</label><input id="vinoAbb" value="Aglianico del Vulture 2024"></div></div>
+<p class="note">Slider 2-10. 2 = Non percettibile = zero / assente. Bianco: nessun Tannino. Vino fermo: Effervescenza 2.</p>
+<div id="sliders"></div>
+<button class="btn2" onclick="resetLeve()">Reset leve</button>
+<div class="chart"><div class="bar"><i id="bPiatto" style="height:90px;background:#2a6bd4"></i><span>Piatto</span></div><div class="bar"><i id="bVino" style="height:70px;background:#e8c96a"></i><span>Vino</span></div></div>
+<div class="card" style="background:#fdf8ee"><h3>Suggerimento</h3><p id="sugg">Muovi gli slider per vedere il suggerimento per il tuo piatto e il tuo vino.</p></div>
+<p class="note">Esempi: Fiano di Avellino DOCG 2024 con piatto delicato. Rosé: tannino variabile per macerazione / contatto bucce.</p>
+</div></section>
+
+<section id="archivio" style="display:none">
+<div class="card"><h2>Archivio</h2><label>Cerca per Cantina, Vino, Annata</label><input id="cerca" placeholder="Cerca..." oninput="mostraArchivio()"><div id="listaArchivio"></div><button class="btn2" onclick="mostraArchivio()">Aggiorna Archivio</button></div>
+</section>
+</main>
+<script>
+let sel={};
+document.querySelectorAll('.opts').forEach(g=>{g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;g.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));e.target.classList.add('sel');sel[g.dataset.k]=e.target.textContent;})});
+document.querySelectorAll('.pal').forEach(g=>{g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('.pal button').forEach(b=>b.classList.remove('sel'));e.target.classList.add('sel');sel.colore=e.target.textContent;})});
+document.querySelectorAll('#nav button').forEach(b=>{b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('main section').forEach(s=>s.style.display='none');document.getElementById(b.dataset.t).style.display='block';window.scrollTo(0,0);}});
+const gustoDef=[['Zuccheri',['Secco','Abboccato','Dolce','Mieloso']],['Alcoli',['Leggero','Abb. Caldo','Caldo','Alcolico']],['Polialcoli',['Pungente','Abb. Piacevole','Morbido','Pastoso']],['Acidi',['Piatto','Abb. Fresco','Fresco','Acido']],['Tannicità',['Svanito','Abb. Tannico','Giu. Tannico','Aggressivo']],['Sali minerali',['Scipito','Sapido','Sapido','Salato']],['Equilibrio',['Poco equilibrato','Abb. equilibrato','Equilibrato','Molto equilibrato']],['Impatto gustativo',['Leggero','Abb. intenso','Intenso','Forte']],['Persistenza gustativa',['Breve','Abb. persistente','Persistente','Lunga']],['Eleganza gustativa',['Carente','Abb. fine','Elegante','Eccellente']],['Struttura generale',['Leggera','Abb. strutturata','Strutturata','Importante']],['Stato evolutivo',['Giovane','In evoluzione','Maturo','Evoluto']]];
+let gb=document.getElementById('gustoBox'); gustoDef.forEach(d=>{let div=document.createElement('div');div.innerHTML='<h3>'+d[0]+'</h3><div class="opts" data-k="g_'+d[0]+'">'+d[1].map(o=>'<button>'+o+'</button>').join('')+'</div>';gb.appendChild(div);});
+document.querySelectorAll('#gustoBox .opts').forEach(g=>{g.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;g.querySelectorAll('button').forEach(b=>b.classList.remove('sel'));e.target.classList.add('sel');sel[g.dataset.k]=e.target.textContent;})});
+function calcola(){let v=+document.getElementById('pVis').value||0,o=+document.getElementById('pOlf').value||0,g=+document.getElementById('pGus').value||0,f=+document.getElementById('pGiu').value||0;let tot=(v*0.10+o*0.30+g*0.40+f*0.20).toFixed(1);document.getElementById('risPunteggio').textContent='Punteggio finale: '+tot+' / 100';}
+calcola();
+function salva(){let k=[document.getElementById('cantina').value||'',document.getElementById('vino').value||'',document.getElementById('annata').value||'',document.getElementById('denom').value||''].join(' | ');let rec={key:k,cantina:document.getElementById('cantina').value,vino:document.getElementById('vino').value,annata:document.getElementById('annata').value,denom:document.getElementById('denom').value,sel:sel,noteV:document.getElementById('noteVisivo').value,noteG:document.getElementById('noteGusto').value,punteggio:document.getElementById('risPunteggio').textContent,data:new Date().toLocaleString('it-IT')};let arr=JSON.parse(localStorage.getItem('amira_archivio')||'[]');let i=arr.findIndex(r=>r.key===k);if(i>=0)arr[i]=rec;else arr.push(rec);localStorage.setItem('amira_archivio',JSON.stringify(arr));document.getElementById('msgSalva').textContent='Salvato: '+k;mostraArchivio();}
+function mostraArchivio(){let q=(document.getElementById('cerca').value||'').toLowerCase();let arr=JSON.parse(localStorage.getItem('amira_archivio')||'[]');let f=arr.filter(r=>(r.key||'').toLowerCase().includes(q));document.getElementById('listaArchivio').innerHTML=f.length?f.map(r=>'<div style="border:1px solid #eee;padding:10px;border-radius:10px;margin:8px 0"><b>'+r.key+'</b><br>'+(r.data||'')+'<br>'+(r.punteggio||'')+'</div>').join(''):'<p>Nessuna scheda. Salva da Gusto Olfattivo.</p>';}
+mostraArchivio();
+const abb=[['Succulenza piatto',2,10],['Untuosità piatto',2,10],['Tendenza dolce piatto',2,10],['Grassezza - Pastosità',2,10],['Tendenza sapida / acida / amara',2,10],['Piccantezza',2,10],['Dolcezza piatto',2,10],['Struttura cibo',2,10],['Persistenza cibo',2,10]];
+let sl=document.getElementById('sliders'); abb.forEach(a=>{let d=document.createElement('div');d.className='sliderRow';d.innerHTML='<span>'+a[0]+'</span><span><input type="range" min="2" max="10" value="6" oninput="aggAbb(this)"> <b class="val">6</b></span>';sl.appendChild(d);});
+let vinoSl=[['Alcolicità vino',6],['Tannino vino - solo rossi / rosé',2],['Sapidità vino',6],['Effervescenza - se spumante, se fermo 2',2],['Acidità vino',6],['Morbidezza vino',6],['Dolcezza vino - Passito / Moscato dolce',2],['Struttura vino',6],['Persistenza vino',6]];
+vinoSl.forEach(a=>{let d=document.createElement('div');d.className='sliderRow';d.innerHTML='<span style="color:#9a1435">'+a[0]+'</span><span><input type="range" min="2" max="10" value="'+a[1]+'" oninput="aggAbb(this)"> <b class="val">'+a[1]+'</b></span>';sl.appendChild(d);});
+function aggAbb(el){el.parentElement.querySelector('.val').textContent=el.value;let piatto=document.getElementById('piatto').value||'piatto';let vino=document.getElementById('vinoAbb').value||'vino';let vals=[...document.querySelectorAll('#sliders input')].map(i=>+i.value);let mediaP=vals.slice(0,9).reduce((a,b)=>a+b,0)/9;let mediaV=vals.slice(9).reduce((a,b)=>a+b,0)/9;document.getElementById('bPiatto').style.height=(mediaP*12)+'px';document.getElementById('bVino').style.height=(mediaV*12)+'px';let diff=Math.abs(mediaP-mediaV);let testo=diff<1.2?('Ottimo abbinamento: '+piatto+' con '+vino+' si equilibrano bene.'):diff<2.5?('Buon abbinamento: '+piatto+' con '+vino+' - controlla alcolicità, acidità e struttura.'):('Abbinamento da rivedere: '+piatto+' con '+vino+' - struttura o persistenza non in equilibrio. Succulenza vs Alcolicità, Untuosità vs Tannino / Alcolicità, Grassezza vs Effervescenza / Acidità.');document.getElementById('sugg').textContent=testo;}
+function resetLeve(){document.querySelectorAll('#sliders input').forEach((inp,i)=>{let v=i<9?6:(i===10?2:i===12?2:i===15?2:6);inp.value=v;inp.parentElement.querySelector('.val').textContent=v;});aggAbb(document.querySelector('#sliders input'));}
+aggAbb(document.querySelector('#sliders input'));
+</script></body></html>
