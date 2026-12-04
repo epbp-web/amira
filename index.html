@@ -2583,5 +2583,18 @@ async function caricaDaSupabase() {
     return righe.map(x => typeof x.dati === "string" ? JSON.parse(x.dati) : x.dati);
   } catch (e) { return []; }
 }
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('button');
+  if(btn && btn.textContent.toLowerCase().includes('salva')){
+    setTimeout(function(){
+      var campi = {};
+      document.querySelectorAll('input, textarea, select').forEach(function(el){
+        var nome = el.name || el.placeholder || el.id || 'campo';
+        if(el.value) campi[nome] = el.value;
+      });
+      salvaSuSupabase({ quando: new Date().toISOString(), pagina: location.href, campi: campi, testo: document.body.innerText.slice(0, 8000) });
+    }, 600);
+  }
+});
 </script>
 </body></html>
