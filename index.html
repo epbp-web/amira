@@ -2551,5 +2551,37 @@ Error generating stack: `+p.message+`
 </script>
   <script data-metaai-external-links="1">(function(){function m(a){var h=a.getAttribute("href");if(!h)return;try{var u=new URL(h,document.baseURI);if(((u.protocol==="http:"||u.protocol==="https:")&&u.host!==location.host)||u.protocol==="mailto:"||u.protocol==="tel:"||u.protocol==="sms:"){a.target="_blank";a.rel="noopener noreferrer";}}catch(e){}}function s(){document.querySelectorAll("a[href]").forEach(m);}if(document.readyState!=="loading"){s();}else{document.addEventListener("DOMContentLoaded",s);}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(a){m(a);}},true);})();</script>
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
-
+<script>
+// Patch salvataggio Supabase - stessa versione AMIRA, solo salvataggio
+const SUPA_URL = "https://ocvdsmcbdkpqrohtdvsm.supabase.co/rest/v1/degustazioni";
+const SUPA_KEY = "sb_publishable_OAb0hzjKjRFQBRbc_A-dmA_3jgkHUoL";
+let amira_device = localStorage.getItem("amira_device_id");
+if (!amira_device) {
+  amira_device = "dev_" + Math.random().toString(36).slice(2) + Date.now();
+  localStorage.setItem("amira_device_id", amira_device);
+}
+async function salvaSuSupabase(dati) {
+  try {
+    await fetch(SUPA_URL, {
+      method: "POST",
+      headers: {
+        apikey: SUPA_KEY,
+        Authorization: "Bearer " + SUPA_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+      },
+      body: JSON.stringify({ device_id: amira_device, dati: dati })
+    });
+  } catch (e) { console.log("Supabase non raggiungibile", e); }
+}
+async function caricaDaSupabase() {
+  try {
+    const r = await fetch(SUPA_URL + "?device_id=eq." + encodeURIComponent(amira_device) + "&select=*&order=created_at.desc", {
+      headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY }
+    });
+    const righe = await r.json();
+    return righe.map(x => typeof x.dati === "string" ? JSON.parse(x.dati) : x.dati);
+  } catch (e) { return []; }
+}
+</script>
 </body></html>
