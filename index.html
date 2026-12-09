@@ -2583,14 +2583,14 @@ async function caricaDaSupabase() {
     return righe.map(x => typeof x.dati === "string" ? JSON.parse(x.dati) : x.dati);
   } catch (e) { return []; }
 }
-setTimeout(async function(){
+setInterval(async function(){
   var dati = await caricaDaSupabase();
   var box = document.getElementById('amira-archivio-supabase');
   if(!box){
     box = document.createElement('div');
     box.id = 'amira-archivio-supabase';
-    box.style.cssText = 'padding:12px;background:#fff;border:2px solid #7c2d12;margin:12px;border-radius:12px';
-    document.body.prepend(box);
+    box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;padding:12px;background:#fff;border:2px solid #7c2d12;';
+    document.documentElement.appendChild(box);
   }
   if(!dati.length){ box.innerHTML = '<b>Archivio Supabase: 0 schede</b>'; return; }
   box.innerHTML = '<b>Archivio Supabase: ' + dati.length + ' schede</b><br>' + dati.map(function(d,i){ return (i+1) + '. ' + JSON.stringify(d.campi || d).slice(0,200); }).join('<br><br>');
